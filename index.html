@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeOS</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js CDN for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Application Sidebar -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <i data-lucide="shield" class="logo-icon"></i>
+                <span class="logo-text">LifeOS</span>
+            </div>
+            <button id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Close Sidebar">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-view="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-view="shopping">
+                <i data-lucide="shopping-bag"></i>
+                <span>Shopping List</span>
+            </button>
+            <button class="nav-item" data-view="fitness">
+                <i data-lucide="activity"></i>
+                <span>Fitness</span>
+            </button>
+            <button class="nav-item" data-view="notes">
+                <i data-lucide="check-square"></i>
+                <span>Notes</span>
+            </button>
+            <button class="nav-item" data-view="settings">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                <span class="status-text">Offline Mode</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div id="main-wrapper" class="main-wrapper">
+        <!-- Top Navigation Bar -->
+        <header id="top-nav" class="top-nav">
+            <div class="top-nav-left">
+                <button id="hamburger-btn" class="icon-btn" aria-label="Open Sidebar">
+                    <i data-lucide="menu"></i>
+                </button>
+                <h1 id="page-title" class="page-title">Dashboard</h1>
+            </div>
+            <div id="top-nav-actions" class="top-nav-actions">
+                <!-- Dynamic top navigation action buttons placed by active view -->
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="content-area" class="content-area">
+
+            <!-- ================= DASHBOARD VIEW ================= -->
+            <section id="view-dashboard" class="view-section active">
+                <div class="dashboard-grid">
+                    <!-- Shopping Widget -->
+                    <div class="glass-card widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <i data-lucide="shopping-cart"></i>
+                                <h3>Shopping List</h3>
+                            </div>
+                            <button class="btn btn-secondary btn-sm" data-nav="shopping">Open</button>
+                        </div>
+                        <div class="widget-body">
+                            <div class="stat-mini-grid">
+                                <div class="stat-mini">
+                                    <span class="stat-value" id="dash-quick-count">0</span>
+                                    <span class="stat-label">Quick Buy</span>
+                                </div>
+                                <div class="stat-mini">
+                                    <span class="stat-value" id="dash-long-count">0</span>
+                                    <span class="stat-label">Long Buy</span>
+                                </div>
+                                <div class="stat-mini">
+                                    <span class="stat-value" id="dash-recurring-count">0</span>
+                                    <span class="stat-label">Recurring Due</span>
+                                </div>
+                                <div class="stat-mini">
+                                    <span class="stat-value" id="dash-shopping-completed">0</span>
+                                    <span class="stat-label">Bought Today</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fitness Widget -->
+                    <div class="glass-card widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <i data-lucide="dumbbell"></i>
+                                <h3>Fitness Overview</h3>
+                            </div>
+                            <button class="btn btn-secondary btn-sm" data-nav="fitness">Open</button>
+                        </div>
+                        <div class="widget-body">
+                            <div class="stat-mini-grid">
+                                <div class="stat-mini">
+                                    <span class="stat-value" id="dash-fitness-exercises">0</span>
+                                    <span class="stat-label">Exercises</span>
+                                </div>
+                                <div class="stat-mini">
+                                    <span class="stat-value" id="dash-fitness-today">0</span>
+                                    <span class="stat-label">Today's Workouts</span>
+                                </div>
+                            </div>
+                            <div class="widget-highlights">
+                                <div class="highlight-item">
+                                    <span class="highlight-label">Strongest:</span>
+                                    <span class="highlight-value" id="dash-fitness-strongest">-</span>
+                                </div>
+                                <div class="highlight-item">
+                                    <span class="highlight-label">Most Improved:</span>
+                                    <span class="highlight-value" id="dash-fitness-improved">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notes Widget -->
+                    <div class="glass-card widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <i data-lucide="file-text"></i>
+                                <h3>Notes & Tasks</h3>
+                            </div>
+                            <button class="btn btn-secondary btn-sm" data-nav="notes">Open</button>
+                        </div>
+                        <div class="widget-body">
+                            <div class="stat-mini-grid">
+                                <div class="stat-mini">
+                                    <span class="stat-value" id="dash-notes-pending">0</span>
+                                    <span class="stat-label">Pending</span>
+                                </div>
+                                <div class="stat-mini">
+                                    <span class="stat-value" id="dash-notes-completed">0</span>
+                                    <span class="stat-label">Done Today</span>
+                                </div>
+                                <div class="stat-mini">
+                                    <span class="stat-value" id="dash-notes-longterm">0</span>
+                                    <span class="stat-label">Long-Term</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions Widget -->
+                    <div class="glass-card widget-card full-width">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <i data-lucide="zap"></i>
+                                <h3>Quick Actions</h3>
+                            </div>
+                        </div>
+                        <div class="widget-body">
+                            <div class="quick-actions-row">
+                                <button class="btn btn-primary" id="dash-action-shopping">
+                                    <i data-lucide="plus"></i> Add Shopping Item
+                                </button>
+                                <button class="btn btn-primary" id="dash-action-fitness">
+                                    <i data-lucide="plus"></i> Add Exercise
+                                </button>
+                                <button class="btn btn-primary" id="dash-action-note">
+                                    <i data-lucide="plus"></i> Add Note
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SHOPPING MODULE VIEW ================= -->
+            <section id="view-shopping" class="view-section hidden">
+                <div class="module-controls">
+                    <div class="control-group">
+                        <div class="tab-group">
+                            <button class="tab-btn active" id="shop-tab-quick" data-tab="quick">Quick Buy</button>
+                            <button class="tab-btn" id="shop-tab-long" data-tab="long">Long Buy</button>
+                        </div>
+                    </div>
+                    <div class="control-group right">
+                        <div class="search-box">
+                            <i data-lucide="search" class="search-icon"></i>
+                            <input type="text" id="shop-search" placeholder="Search shopping items...">
+                        </div>
+                        <select id="shop-sort" class="select-input">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="az">Alphabetical A-Z</option>
+                            <option value="za">Alphabetical Z-A</option>
+                        </select>
+                        <button class="btn btn-secondary icon-only-mobile" id="shop-archive-btn">
+                            <i data-lucide="archive"></i> <span class="desktop-only">Archive</span>
+                        </button>
+                        <button class="btn btn-primary" id="shop-add-btn">
+                            <i data-lucide="plus"></i> <span>Add Item</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Shopping Summary Card -->
+                <div class="glass-card stats-summary-card">
+                    <div class="summary-item"><span class="label">Quick Buy:</span> <span id="shop-stat-quick" class="val">0</span></div>
+                    <div class="summary-item"><span class="label">Long Buy:</span> <span id="shop-stat-long" class="val">0</span></div>
+                    <div class="summary-item"><span class="label">Completed Today:</span> <span id="shop-stat-today" class="val">0</span></div>
+                    <div class="summary-item"><span class="label">Completed This Month:</span> <span id="shop-stat-month" class="val">0</span></div>
+                    <div class="summary-item"><span class="label">Recurring:</span> <span id="shop-stat-recurring" class="val">0</span></div>
+                </div>
+
+                <!-- Active Shopping List -->
+                <div class="list-section">
+                    <h3 class="section-subtitle">Active Items</h3>
+                    <div id="shopping-active-list" class="cards-list"></div>
+                    <div id="shopping-active-empty" class="empty-state hidden">
+                        <i data-lucide="shopping-bag" class="empty-icon"></i>
+                        <p>No items in your active shopping list.</p>
+                        <button class="btn btn-primary btn-sm" id="shop-empty-add-btn">Add Shopping Item</button>
+                    </div>
+                </div>
+
+                <!-- Completed Today List -->
+                <div class="list-section margin-top">
+                    <h3 class="section-subtitle muted">Completed Today</h3>
+                    <div id="shopping-completed-list" class="cards-list faded"></div>
+                </div>
+            </section>
+
+            <!-- ================= FITNESS MODULE VIEW ================= -->
+            <section id="view-fitness" class="view-section hidden">
+                <!-- Fitness Controls -->
+                <div class="module-controls">
+                    <div class="control-group">
+                        <div class="filter-group">
+                            <button class="filter-btn active" data-cat="all">All</button>
+                            <button class="filter-btn" data-cat="Push">Push</button>
+                            <button class="filter-btn" data-cat="Pull">Pull</button>
+                            <button class="filter-btn" data-cat="Leg">Leg</button>
+                        </div>
+                    </div>
+                    <div class="control-group right">
+                        <div class="search-box">
+                            <i data-lucide="search" class="search-icon"></i>
+                            <input type="text" id="fitness-search" placeholder="Search exercises...">
+                        </div>
+                        <button class="btn btn-secondary" id="fitness-history-btn">
+                            <i data-lucide="history"></i> <span class="desktop-only">History</span>
+                        </button>
+                        <button class="btn btn-secondary" id="fitness-analytics-btn">
+                            <i data-lucide="bar-chart-2"></i> <span class="desktop-only">See Your Strength</span>
+                        </button>
+                        <button class="btn btn-primary" id="fitness-add-btn">
+                            <i data-lucide="plus"></i> <span>Add Exercise</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fitness Main Container -->
+                <div id="fitness-main-view">
+                    <div id="fitness-exercise-list" class="cards-grid"></div>
+                    <div id="fitness-empty-state" class="empty-state hidden">
+                        <i data-lucide="dumbbell" class="empty-icon"></i>
+                        <p>No exercises added yet.</p>
+                        <button class="btn btn-primary btn-sm" id="fitness-empty-add-btn">Add Exercise</button>
+                    </div>
+                </div>
+
+                <!-- Fitness History View (Sub-screen) -->
+                <div id="fitness-history-view" class="sub-view hidden">
+                    <div class="sub-view-header">
+                        <h2>Workout Progression History</h2>
+                        <button class="btn btn-secondary btn-sm" id="fitness-history-back">Back to Exercises</button>
+                    </div>
+                    <div class="history-layout">
+                        <div class="history-sidebar glass-card">
+                            <ul id="history-exercise-selector" class="selectable-list"></ul>
+                        </div>
+                        <div class="history-content glass-card">
+                            <h3 id="history-selected-title">Select an Exercise</h3>
+                            <div id="history-timeline" class="horizontal-scroll-timeline"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fitness Analytics View (Sub-screen) -->
+                <div id="fitness-analytics-view" class="sub-view hidden">
+                    <div class="sub-view-header">
+                        <h2>Strength Analytics</h2>
+                        <button class="btn btn-secondary btn-sm" id="fitness-analytics-back">Back to Exercises</button>
+                    </div>
+
+                    <!-- Analytics Overview Cards -->
+                    <div class="analytics-grid">
+                        <div class="glass-card stat-card">
+                            <span class="label">Total Exercises</span>
+                            <span id="ana-total-ex" class="value">0</span>
+                        </div>
+                        <div class="glass-card stat-card">
+                            <span class="label">Workout Sessions</span>
+                            <span id="ana-total-sessions" class="value">0</span>
+                        </div>
+                        <div class="glass-card stat-card">
+                            <span class="label">Total Volume</span>
+                            <span id="ana-total-vol" class="value">0</span>
+                        </div>
+                        <div class="glass-card stat-card">
+                            <span class="label">Push / Pull / Leg Vol</span>
+                            <span id="ana-cat-vol" class="value-sm">0 / 0 / 0</span>
+                        </div>
+                        <div class="glass-card stat-card">
+                            <span class="label">Strongest Exercise</span>
+                            <span id="ana-strongest" class="value-sm">-</span>
+                        </div>
+                        <div class="glass-card stat-card">
+                            <span class="label">Most Improved</span>
+                            <span id="ana-improved" class="value-sm">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="charts-grid margin-top">
+                        <div class="glass-card chart-card">
+                            <h3>Workout Progression</h3>
+                            <div class="chart-container">
+                                <canvas id="chart-progression"></canvas>
+                            </div>
+                        </div>
+                        <div class="glass-card chart-card">
+                            <h3>Category Distribution</h3>
+                            <div class="chart-container">
+                                <canvas id="chart-categories"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Exercise Selector & Breakdown -->
+                    <div class="glass-card margin-top padding-20">
+                        <h3>Individual Exercise Breakdown</h3>
+                        <div class="form-group margin-top-sm">
+                            <select id="ana-exercise-select" class="select-input"></select>
+                        </div>
+                        <div id="ana-exercise-details" class="stat-mini-grid margin-top">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= NOTES MODULE VIEW ================= -->
+            <section id="view-notes" class="view-section hidden">
+                <div class="module-controls">
+                    <div class="control-group">
+                        <div class="tab-group">
+                            <button class="tab-btn active" id="notes-tab-short" data-list="short">Short-Term Tasks</button>
+                            <button class="tab-btn" id="notes-tab-long" data-list="long">Long-Term Tasks</button>
+                        </div>
+                    </div>
+                    <div class="control-group right">
+                        <div class="search-box">
+                            <i data-lucide="search" class="search-icon"></i>
+                            <input type="text" id="notes-search" placeholder="Search tasks...">
+                        </div>
+                        <button class="btn btn-secondary" id="notes-stats-btn">
+                            <i data-lucide="pie-chart"></i> <span class="desktop-only">Stats</span>
+                        </button>
+                        <button class="btn btn-secondary" id="notes-archive-btn">
+                            <i data-lucide="archive"></i> <span class="desktop-only">Archive</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Fast-Entry Input Field -->
+                <div class="fast-entry-container glass-card">
+                    <i data-lucide="plus-circle" class="entry-icon"></i>
+                    <input type="text" id="notes-quick-input" placeholder="Type a task idea and press Enter..." autocomplete="off">
+                </div>
+
+                <!-- Task Lists -->
+                <div class="list-section margin-top">
+                    <h3 class="section-subtitle">Active Tasks</h3>
+                    <div id="notes-active-list" class="checklist-container"></div>
+                    <div id="notes-empty-state" class="empty-state hidden">
+                        <i data-lucide="file-text" class="empty-icon"></i>
+                        <p>No notes or tasks here yet. Type above and hit Enter!</p>
+                    </div>
+                </div>
+
+                <div class="list-section margin-top">
+                    <h3 class="section-subtitle muted">Completed Today</h3>
+                    <div id="notes-completed-list" class="checklist-container faded"></div>
+                </div>
+            </section>
+
+            <!-- ================= SETTINGS MODULE VIEW ================= -->
+            <section id="view-settings" class="view-section hidden">
+                <div class="settings-grid">
+                    <!-- General Settings -->
+                    <div class="glass-card settings-card">
+                        <div class="card-title-row">
+                            <i data-lucide="info"></i>
+                            <h3>General</h3>
+                        </div>
+                        <div class="setting-item">
+                            <span class="setting-label">Application Name</span>
+                            <span class="setting-value">LifeOS</span>
+                        </div>
+                        <div class="setting-item">
+                            <span class="setting-label">Version</span>
+                            <span class="setting-value">1.0</span>
+                        </div>
+                        <div class="setting-item">
+                            <span class="setting-label">Local Storage Used</span>
+                            <span id="settings-storage-size" class="setting-value">0 KB</span>
+                        </div>
+                        <div class="setting-item">
+                            <span class="setting-label">Modules Active</span>
+                            <span class="setting-value">4 (Dashboard, Shopping, Fitness, Notes)</span>
+                        </div>
+                    </div>
+
+                    <!-- Appearance -->
+                    <div class="glass-card settings-card">
+                        <div class="card-title-row">
+                            <i data-lucide="palette"></i>
+                            <h3>Appearance</h3>
+                        </div>
+                        <div class="setting-item">
+                            <span class="setting-label">Theme</span>
+                            <span class="setting-value">Dark Glass (Emerald Accent)</span>
+                        </div>
+                        <div class="setting-item">
+                            <span class="setting-label">Background</span>
+                            <span class="setting-value">#0B0F0D (Black)</span>
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="glass-card settings-card">
+                        <div class="card-title-row">
+                            <i data-lucide="database"></i>
+                            <h3>Data Management</h3>
+                        </div>
+                        <p class="setting-desc">Clear specific module data individually.</p>
+                        <div class="button-row margin-top-sm">
+                            <button class="btn btn-danger-soft btn-sm" id="settings-clear-shopping">Clear Shopping</button>
+                            <button class="btn btn-danger-soft btn-sm" id="settings-clear-fitness">Clear Fitness</button>
+                            <button class="btn btn-danger-soft btn-sm" id="settings-clear-notes">Clear Notes</button>
+                        </div>
+                    </div>
+
+                    <!-- Backup & Restore -->
+                    <div class="glass-card settings-card">
+                        <div class="card-title-row">
+                            <i data-lucide="hard-drive"></i>
+                            <h3>Backup & Restore</h3>
+                        </div>
+                        <p class="setting-desc">Export your data to JSON or restore from a backup file.</p>
+                        <div class="button-row margin-top-sm">
+                            <button class="btn btn-primary btn-sm" id="settings-export-btn">
+                                <i data-lucide="download"></i> Export Data JSON
+                            </button>
+                            <label class="btn btn-secondary btn-sm file-input-label">
+                                <i data-lucide="upload"></i> Restore Data JSON
+                                <input type="file" id="settings-import-input" accept=".json" hidden>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Reset Application -->
+                    <div class="glass-card settings-card danger-zone">
+                        <div class="card-title-row text-danger">
+                            <i data-lucide="alert-triangle"></i>
+                            <h3>Reset Application</h3>
+                        </div>
+                        <p class="setting-desc">Permanently erase all data stored in LifeOS across all modules.</p>
+                        <button class="btn btn-danger margin-top-sm" id="settings-reset-app-btn">Reset LifeOS</button>
+                    </div>
+
+                    <!-- About -->
+                    <div class="glass-card settings-card">
+                        <div class="card-title-row">
+                            <i data-lucide="heart"></i>
+                            <h3>About LifeOS</h3>
+                        </div>
+                        <p class="setting-desc">A minimal, distraction-free personal operating system designed to reduce mental load and operate completely offline.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ================= MODAL DIALOG CONTAINER ================= -->
+    <div id="modal-container" class="modal-container hidden">
+        <div id="modal-overlay" class="modal-overlay"></div>
+        <div id="modal-box" class="glass-card modal-box">
+            <button id="modal-close-btn" class="modal-close-btn"><i data-lucide="x"></i></button>
+            <div id="modal-body">
+                <!-- Dynamically populated modal content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
